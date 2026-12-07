@@ -1,0 +1,5 @@
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+# Page addresses are handled in the browser; see public/_redirects.

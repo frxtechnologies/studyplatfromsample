@@ -1,0 +1,232 @@
+import { A1, B1, M1, bank } from './helpers'
+
+const q = bank('maths', 'ma')
+const t = String.raw
+
+export const MATHS_QUESTIONS = [
+  q.short({
+    topic: 'quadratics', level: 'foundation', skill: 'method', series: 2024,
+    stem: t`Solve $x^2 - 5x + 6 = 0$.`,
+    points: [
+      M1('Factorises to (x − 2)(x − 3) = 0, or substitutes correctly into the formula', ['(x-2)(x-3)', '(x-3)(x-2)', '5+-1', '5±1', '25-24']),
+      A1('x = 2 and x = 3', ['2'], ['3']),
+    ],
+    model: t`$(x - 2)(x - 3) = 0$, so $x = 2$ or $x = 3$.`,
+    why: 'Find two numbers that multiply to +6 and add to −5. Each bracket then gives one root.',
+  }),
+  q.written({
+    topic: 'quadratics', level: 'standard', skill: 'method', series: 2023,
+    stem: t`Solve $3x^2 + 5x - 4 = 0$. Show your working and give your answers correct to 2 decimal places.`,
+    points: [
+      M1('Substitutes into the quadratic formula with 2a = 6', ['/6', '/(2*3', '/(2x3', '2(3)']),
+      B1('Finds the discriminant, 73', ['sqrt73', 'sqrt(73', '=73', '8.54']),
+      A1('x = 0.59', ['0.59']),
+      A1('x = −2.26', ['-2.26']),
+    ],
+    model: t`$x = \dfrac{-5 \pm \sqrt{5^2 - 4(3)(-4)}}{6} = \dfrac{-5 \pm \sqrt{73}}{6}$, so $x = 0.59$ or $x = -2.26$.`,
+    why: 'The question asks for 2 decimal places, which is a signal that it will not factorise. Use the formula and round only at the very end.',
+  }),
+  q.written({
+    topic: 'quadratics', level: 'challenge', skill: 'application', series: 2025,
+    stem: t`The diagram shows the graph of $y = x^2 - 6x + 5$. Write $x^2 - 6x + 5$ in the form $(x - a)^2 + b$ and hence state the coordinates of the minimum point.`,
+    diagram: 'parabola',
+    points: [
+      M1('Writes (x − 3)²', ['(x-3)^2']),
+      A1('(x − 3)² − 4', ['(x-3)^2-4']),
+      B1('States the minimum point (3, −4)', ['(3,-4)', 'x=3,y=-4', 'x=3 y=-4', 'x=3 and y=-4']),
+    ],
+    model: t`$x^2 - 6x + 5 = (x - 3)^2 - 4$, so the minimum point is $(3, -4)$.`,
+    why: 'Halve the coefficient of x to get a = 3, then subtract 3² and add the constant. The square is never negative, so the least value occurs when x = 3.',
+  }),
+  q.choice({
+    topic: 'quadratics', level: 'foundation', skill: 'recall', series: 2024,
+    stem: t`Which equation has roots $x = -2$ and $x = 7$?`,
+    options: [t`$x^2 + 5x - 14 = 0$`, t`$x^2 - 5x - 14 = 0$`, t`$x^2 - 5x + 14 = 0$`, t`$x^2 + 9x + 14 = 0$`],
+    correct: 'B',
+    why: 'Roots −2 and 7 come from (x + 2)(x − 7) = 0, which expands to x² − 5x − 14 = 0.',
+  }),
+  q.short({
+    topic: 'trigonometry', level: 'standard', skill: 'method', series: 2023,
+    stem: 'A ladder 6.0 m long leans against a vertical wall. It makes an angle of 68° with the horizontal ground. Calculate how far up the wall the ladder reaches.',
+    unit: 'm',
+    points: [
+      M1('Uses height = 6.0 × sin 68°', ['6sin68', '6*sin68', '6.0sin68', '6.0*sin68', 'sin68*6', 'sin(68', 'sin68=']),
+      A1('5.56 m', ['last:5.56', 'last:5.6', 'last:5.563']),
+    ],
+    model: t`$h = 6.0 \sin 68^\circ = 5.56\text{ m}$.`,
+    why: 'The ladder is the hypotenuse and the height is opposite the 68° angle, so use sine.',
+  }),
+  q.short({
+    topic: 'trigonometry', level: 'standard', skill: 'application', series: 2024,
+    stem: 'From a point 40 m from the foot of a vertical tower, on level ground, the angle of elevation of the top of the tower is 32°. Calculate the height of the tower.',
+    diagram: 'elevation',
+    unit: 'm',
+    points: [
+      M1('Uses height = 40 × tan 32°', ['40tan32', '40*tan32', 'tan32*40', 'tan(32', 'tan32=']),
+      A1('25.0 m', ['last:25', 'last:25.0', 'last:24.99']),
+    ],
+    model: t`$h = 40 \tan 32^\circ = 25.0\text{ m}$.`,
+    why: 'You know the adjacent side and want the opposite side, so use tangent. The angle of elevation is measured up from the horizontal.',
+  }),
+  q.written({
+    topic: 'trigonometry', level: 'challenge', skill: 'application', series: 2025,
+    stem: 'In triangle ABC, AB = 8 cm, AC = 11 cm and angle BAC = 52°. Calculate the length of BC. Show your working.',
+    diagram: 'sine-triangle',
+    unit: 'cm',
+    points: [
+      M1('Applies the cosine rule with cos 52°', ['cos52', 'cos(52']),
+      A1('BC² = 76.6', ['76.6', '76.64']),
+      A1('BC = 8.75 cm', ['8.75', 'last:8.8']),
+    ],
+    model: t`$BC^2 = 8^2 + 11^2 - 2(8)(11)\cos 52^\circ = 76.6$, so $BC = 8.75\text{ cm}$.`,
+    why: 'Two sides and the angle between them are known, so the cosine rule is the right choice. Remember the final square root.',
+  }),
+  q.choice({
+    topic: 'trigonometry', level: 'standard', skill: 'method', series: 2023,
+    stem: 'In triangle PQR, angle P = 40°, angle Q = 65° and QR = 7 cm. Which expression gives the length of PR?',
+    options: [
+      t`$\dfrac{7 \sin 40^\circ}{\sin 65^\circ}$`,
+      t`$\dfrac{7 \sin 65^\circ}{\sin 40^\circ}$`,
+      t`$\dfrac{7 \sin 75^\circ}{\sin 40^\circ}$`,
+      t`$7 \cos 65^\circ$`,
+    ],
+    correct: 'B',
+    why: 'QR is opposite angle P and PR is opposite angle Q, so PR ÷ sin 65° = 7 ÷ sin 40°.',
+  }),
+  q.short({
+    topic: 'functions', level: 'foundation', skill: 'recall', series: 2024,
+    stem: t`$f(x) = 3x - 5$. Find $f(4)$.`,
+    points: [B1('f(4) = 7', ['last:7'])],
+    model: t`$f(4) = 3(4) - 5 = 7$.`,
+    why: 'Replace every x in the rule with 4.',
+  }),
+  q.short({
+    topic: 'functions', level: 'standard', skill: 'method', series: 2023,
+    stem: t`$f(x) = \dfrac{2x + 3}{5}$. Find $f^{-1}(x)$.`,
+    points: [
+      M1('A correct first rearrangement, such as 5y = 2x + 3', ['5y=2x+3', '5x=2y+3', '5y-3', '5x-3']),
+      A1('(5x − 3) ÷ 2', ['(5x-3)/2', '5x-3/2', '2.5x-1.5', '5x/2-3/2']),
+    ],
+    model: t`Let $y = \frac{2x+3}{5}$. Then $x = \frac{5y - 3}{2}$, so $f^{-1}(x) = \dfrac{5x - 3}{2}$.`,
+    why: 'Write y = f(x), make x the subject, then swap the letters.',
+  }),
+  q.written({
+    topic: 'functions', level: 'challenge', skill: 'application', series: 2025,
+    stem: t`$f(x) = x^2 + 1$ and $g(x) = 2x - 3$. Solve $fg(x) = 10$.`,
+    points: [
+      M1('Forms (2x − 3)² + 1 = 10', ['(2x-3)^2']),
+      M1('Reaches 2x − 3 = ±3, or 4x² − 12x = 0', ['+-3', '±3', '4x^2-12x', 'x(x-3)', '2x-3=-3']),
+      A1('x = 0 and x = 3', ['x=0', 'or 0', '0 or', 'and 0', '0 and'], ['x=3', 'or 3', '3 or', 'and 3', '3 and']),
+    ],
+    model: t`$(2x-3)^2 + 1 = 10 \Rightarrow 2x - 3 = \pm 3$, so $x = 3$ or $x = 0$.`,
+    why: 'fg(x) means apply g first, then f. Taking the square root gives both a positive and a negative case.',
+  }),
+  q.short({
+    topic: 'fractions', level: 'foundation', skill: 'method', series: 2024,
+    stem: t`A jacket costs \$85. In a sale the price is reduced by 18%. Find the sale price.`,
+    unit: '$',
+    points: [
+      M1('Finds 82% of 85, or subtracts 18% of 85', ['0.82*85', '85*0.82', '15.3', '85*(1-0.18)', '0.18*85', '85*0.18', '85*18/100', '85*82/100']),
+      A1('$69.70', ['last:69.7', 'last:69.70']),
+    ],
+    model: t`$85 \times 0.82 = \$69.70$.`,
+    why: 'A reduction of 18% leaves 82% of the original price.',
+  }),
+  q.short({
+    topic: 'fractions', level: 'standard', skill: 'application', series: 2023,
+    stem: t`After a 20% increase, the price of a bicycle is \$216. Calculate the price before the increase.`,
+    unit: '$',
+    points: [
+      M1('Divides by 1.2', ['216/1.2', '216/120', '1.2x=216', '1.2p=216', '/1.2']),
+      A1('$180', ['last:180']),
+    ],
+    model: t`$216 \div 1.2 = \$180$.`,
+    why: '216 is 120% of the original. Taking 20% off 216 is the common error, because the percentage was of the old price.',
+  }),
+  q.short({
+    topic: 'standard-form', level: 'foundation', skill: 'recall', series: 2025,
+    stem: 'Write 0.000 047 in standard form.',
+    points: [B1('4.7 × 10⁻⁵', ['4.7*10^-5', '4.7x10^-5', '4.7e-5', '4.7*10-5'])],
+    model: t`$4.7 \times 10^{-5}$.`,
+    why: 'The first part must be at least 1 and less than 10. The digit 4 is five places after the decimal point, so the power is −5.',
+  }),
+  q.written({
+    topic: 'probability', level: 'standard', skill: 'application', series: 2024,
+    stem: 'A bag contains 5 red and 3 blue counters. Two counters are taken at random without replacement. Calculate the probability that both counters are the same colour.',
+    points: [
+      M1('P(red, red) = 5/8 × 4/7', ['5/8*4/7', '5/8x4/7', '20/56', '5/14']),
+      M1('Adds P(blue, blue) = 3/8 × 2/7', ['3/8*2/7', '3/8x2/7', '6/56', '3/28']),
+      A1('13/28', ['13/28', '26/56', '0.464']),
+    ],
+    model: t`$\frac{5}{8}\times\frac{4}{7} + \frac{3}{8}\times\frac{2}{7} = \frac{26}{56} = \frac{13}{28}$.`,
+    why: 'Without replacement, the second probability has one fewer counter in total. “Same colour” means red-red or blue-blue, so the two results are added.',
+  }),
+  q.choice({
+    topic: 'probability', level: 'foundation', skill: 'recall', series: 2023,
+    stem: 'A fair six-sided die is rolled once. What is the probability of getting a prime number?',
+    options: [t`$\frac{1}{3}$`, t`$\frac{1}{2}$`, t`$\frac{2}{3}$`, t`$\frac{5}{6}$`],
+    correct: 'B',
+    why: 'The primes on a die are 2, 3 and 5. The number 1 is not prime.',
+  }),
+  q.written({
+    topic: 'circle-theorems', level: 'standard', skill: 'explanation', series: 2025,
+    stem: 'O is the centre of the circle. A, B and C lie on the circumference and angle AOB = 124°. Find angle ACB and give a reason for your answer.',
+    diagram: 'circle-centre',
+    points: [
+      B1('Angle ACB = 62°', ['62']),
+      B1('Reason: the angle at the centre is twice the angle at the circumference', ['centre', 'center'], ['twice', 'double', '2x', 'two times', 'half']),
+    ],
+    model: 'Angle ACB = 62°, because the angle at the centre is twice the angle at the circumference.',
+    why: 'A reason mark needs the theorem in words. “Circle theorem” on its own is not enough.',
+  }),
+  q.short({
+    topic: 'sequences', level: 'standard', skill: 'method', series: 2024,
+    stem: 'The first four terms of a sequence are 7, 11, 15, 19. Find an expression for the nth term.',
+    points: [M1('Identifies 4n from the common difference', ['4n']), A1('4n + 3', ['4n+3', '3+4n'])],
+    model: t`$4n + 3$.`,
+    why: 'The common difference gives the coefficient of n. Compare with the first term to find the constant.',
+  }),
+  q.short({
+    topic: 'mensuration', level: 'standard', skill: 'method', series: 2023,
+    stem: 'A cylinder has radius 3.5 cm and height 12 cm. Calculate its volume.',
+    diagram: 'cylinder',
+    unit: 'cm³',
+    points: [
+      M1('Uses π × 3.5² × 12', ['3.5^2*12', 'pi*3.5^2', '12.25*12', '147pi', '147*pi', 'pi(3.5)^2', 'pir^2h']),
+      A1('462 cm³', ['last:462', 'last:461.8', '147pi']),
+    ],
+    model: t`$V = \pi (3.5)^2 (12) = 462\text{ cm}^3$.`,
+    why: 'A cylinder is a prism: area of the circular cross-section multiplied by the height.',
+  }),
+  q.short({
+    topic: 'averages', level: 'standard', skill: 'application', series: 2025,
+    stem: 'The mean of five numbers is 14. Four of the numbers are 9, 12, 15 and 21. Find the fifth number.',
+    points: [
+      M1('Finds the total 5 × 14 = 70', ['70', '5*14', '14*5', '5x14', '14x5']),
+      A1('13', ['last:13']),
+    ],
+    model: t`$5 \times 14 - (9 + 12 + 15 + 21) = 13$.`,
+    why: 'Mean × number of values gives the total, which is the key to most “missing value” questions.',
+  }),
+  q.written({
+    topic: 'expressions', level: 'foundation', skill: 'method', series: 2024,
+    stem: t`Factorise completely $6x^2y - 15xy^2$.`,
+    points: [B1('Takes out the factor 3xy', ['3xy(']), B1('3xy(2x − 5y)', ['3xy(2x-5y)'])],
+    model: t`$3xy(2x - 5y)$.`,
+    why: '“Completely” means the highest common factor, including both letters, must come outside the bracket.',
+  }),
+  q.choice({
+    topic: 'ratio', level: 'foundation', skill: 'method', series: 2023,
+    stem: t`\$240 is shared in the ratio 5 : 7. What is the larger share?`,
+    options: [t`\$100`, t`\$120`, t`\$140`, t`\$171`],
+    correct: 'C',
+    why: 'There are 12 parts, each worth 20 dollars. The larger share is 7 parts.',
+  }),
+  q.short({
+    topic: 'inequalities', level: 'standard', skill: 'method', series: 2025,
+    stem: t`Solve $3 - 2x < 11$.`,
+    points: [M1('Reaches −2x < 8', ['-2x<8', '-8<2x', '2x>-8']), A1('x > −4', ['x>-4', '-4<x'])],
+    model: t`$-2x < 8$, so $x > -4$.`,
+    why: 'Dividing both sides by a negative number reverses the inequality sign.',
+  }),
+]
